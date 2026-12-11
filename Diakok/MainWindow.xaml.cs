@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +20,11 @@ namespace Diakok
         public MainWindow()
         {
             InitializeComponent();
+        }
+        private void Load()
+        {
+            string diakokstring = File.ReadAllText("diakok.json");
+
         }
     }
 }
