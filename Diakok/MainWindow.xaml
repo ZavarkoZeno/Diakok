@@ -11,7 +11,7 @@
             <ColumnDefinition Width="200" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="True"/>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="True" SelectionChanged="dataGrid_SelectionChanged"/>
         <StackPanel Grid.Column="0">
             <Label Content="Vezetéknév:" />
             <TextBox x:Name="vezetek" Text="Nagy" Margin="5"/>
@@ -29,6 +29,8 @@
                 <ComboBoxItem Content="egyéb" />
             </ComboBox>
             <Button Content="Hozzáadás" Margin="5" Click="hozzaadas"/>
+            <Button Content="Törlés" Margin="5" Click="torles"/>
+            <Button Content="Módosítás" Margin="5" Click="modositas"/>
         </StackPanel>
 
     </Grid>

@@ -10,6 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 
 namespace Diakok
 {
@@ -40,9 +41,49 @@ namespace Diakok
         {
             Diak uj = new Diak(new Nev(vezetek.Text, kereszt.Text), telefon.Text, email.Text, int.Parse(zsebpenz.Text), telefontipus.Text);
             diakok.Add(uj);
+            kiiras();
+        }
+
+        private void kiiras()
+        {
             dataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
             string fajlba = JsonSerializer.Serialize(diakok);
             File.WriteAllText("diakok.json", fajlba);
+        }
+
+        private void torles(object sender, RoutedEventArgs e)
+        {
+            if(dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
+                diakok.Remove(d);
+                kiiras();
+            }
+        }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void dataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
+
+                vezetek.Text = d.név.vezetéknév;
+                kereszt.Text = d.név.keresztnév;
+                telefon.Text = d.telefonszám;
+                email.Text = d.emailcím;
+                zsebpenz.Text = d.zsebpénz.ToString();
+                telefontipus.Text = d.telefonTípus;
+            }
         }
     }
 }
