@@ -68,7 +68,18 @@ namespace Diakok
 
         private void modositas(object sender, RoutedEventArgs e)
         {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
 
+                d.név.vezetéknév = vezetek.Text;
+                d.név.keresztnév = kereszt.Text;
+                d.telefonszám = telefon.Text;
+                d.emailcím = email.Text;
+                d.zsebpénz = int.Parse(zsebpenz.Text);
+                d.telefonTípus = telefontipus.Text;
+                kiiras();
+            }
         }
 
         private void dataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
