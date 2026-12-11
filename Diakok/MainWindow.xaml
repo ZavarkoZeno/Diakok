@@ -11,7 +11,7 @@
             <ColumnDefinition Width="200" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dataGrid" Grid.Column="1"/>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="True"/>
 
     </Grid>
 </Window>

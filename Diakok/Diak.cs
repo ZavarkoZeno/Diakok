@@ -6,17 +6,22 @@ namespace Diakok
 {
     public class Nev
     {
-        public string vezeteknev { get; set; }
-        public string keresztnev { get; set; }
+        public string vezetéknév { get; set; }
+        public string keresztnév { get; set; }
 
-        public Nev(string vezeteknev, string keresztnev)
+        public override string ToString()
         {
-            this.vezeteknev = vezeteknev;
-            this.keresztnev = keresztnev;
+            return vezetéknév+ " " + keresztnév;
+        }
+
+        public Nev(string vezetéknév, string keresztnév)
+        {
+            this.vezetéknév = vezetéknév;
+            this.keresztnév = keresztnév;
         }
     }
 
-    public class Diak
+    internal class Diak
     {
         public Nev név { get; set; }
         public string telefonszám { get; set; }
@@ -31,7 +36,7 @@ namespace Diakok
             this.emailcím = emailcím;
             this.zsebpénz = zsebpénz;
             this.telefonTípus = telefonTípus;
-        })
+        }
 
     }
 }

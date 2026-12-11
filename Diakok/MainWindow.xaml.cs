@@ -9,6 +9,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Text.Json;
 
 namespace Diakok
 {
@@ -17,14 +18,22 @@ namespace Diakok
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Diak> diakok = new List<Diak>();
         public MainWindow()
         {
             InitializeComponent();
+            Load();
         }
         private void Load()
         {
-            string diakokstring = File.ReadAllText("diakok.json");
-
+            
+            
+                string diakokstring = File.ReadAllText("diakok.json");
+                
+                diakok = JsonSerializer.Deserialize<List<Diak>>(diakokstring); 
+                      
+                dataGrid.ItemsSource = diakok;
+            
         }
     }
 }
