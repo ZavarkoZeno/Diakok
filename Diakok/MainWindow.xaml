@@ -12,6 +12,24 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="True"/>
+        <StackPanel Grid.Column="0">
+            <Label Content="Vezetéknév:" />
+            <TextBox x:Name="vezetek" Text="Nagy" Margin="5"/>
+            <Label Content="Keresztnév:" />
+            <TextBox x:Name="kereszt" Text="Péter" Margin="5"/>
+            <Label Content="Telefonszám:" />
+            <TextBox x:Name="telefon" Text="123-456-7890" Margin="5"/>
+            <Label Content="Email:"/>
+            <TextBox x:Name="email" Text="peter.nagy@example.com" Margin="5"/>
+            <Label Content="Zsebpénz:" />
+            <TextBox x:Name="zsebpenz" Text="1000" Margin="5"/>
+            <ComboBox x:Name="telefontipus" Margin="5">
+                <ComboBoxItem Content="iphone" />
+                <ComboBoxItem Content="android" />
+                <ComboBoxItem Content="egyéb" />
+            </ComboBox>
+            <Button Content="Hozzáadás" Margin="5" Click="hozzaadas"/>
+        </StackPanel>
 
     </Grid>
 </Window>
